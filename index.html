@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tobias Kaiser</title>
+<meta name="description" content="Tobias Kaiser, AI Safety researcher at ETH Zurich and Huawei Computing Systems Lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --text: #1a2230; --muted: #5b6878; --line: #e5e9ef;
+    --accent: #1f7a72; --chip: #eef4f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1626; --text: #e6ecf3; --muted: #9aaabd; --line: #22314a;
+      --accent: #4fd1c5; --chip: #16263b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 20px 48px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header { display: flex; gap: 32px; align-items: center; margin-bottom: 40px; }
+  .photo {
+    width: 150px; height: 150px; border-radius: 50%; flex-shrink: 0; object-fit: cover;
+    background: var(--chip); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; font-weight: 600; letter-spacing: 1px;
+  }
+  h1 { font-size: 34px; font-weight: 600; margin: 0 0 4px; letter-spacing: -0.5px; line-height: 1.2; }
+  .role { color: var(--muted); margin: 0 0 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a {
+    font-size: 14px; font-weight: 500; padding: 4px 12px; border-radius: 999px;
+    background: var(--chip);
+  }
+  .links a:hover { text-decoration: none; filter: brightness(0.96); }
+
+  h2 {
+    font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--muted); margin: 44px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  p { margin: 0 0 12px; }
+
+  .item { margin-bottom: 20px; }
+  .item-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .item-title { font-weight: 600; }
+  .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .sub { color: var(--muted); font-size: 15px; }
+  .pub-title { font-weight: 600; }
+  .pub-meta { color: var(--muted); font-size: 15px; }
+  .pub-meta b { color: var(--text); font-weight: 500; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
+    background: var(--chip); padding: 1px 8px; border-radius: 4px; margin-right: 6px;
+  }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 560px) {
+    main { padding-top: 40px; }
+    header { flex-direction: column; text-align: center; gap: 20px; }
+    .links { justify-content: center; }
+    .item-head { flex-direction: column; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <!-- Replace with: <img class="photo" src="photo.jpg" alt="Tobias Kaiser"> -->
+  <div class="photo" aria-hidden="true">TK</div>
+  <div>
+    <h1>Tobias Kaiser</h1>
+    <p class="role">AI Safety · ETH Zurich &amp; Huawei Computing Systems Lab</p>
+    <nav class="links">
+      <a href="mailto:tokaiser@student.ethz.ch">Email</a>
+      <a href="https://scholar.google.com/citations?user=zz2f5LUAAAAJ">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/tobias-kaiser-a4a117223/">LinkedIn</a>
+      <a href="https://github.com/TobiasAK01">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <p>I am an MSc student in Computer Science at <a href="https://ethz.ch">ETH Zurich</a>, majoring in Machine Intelligence, and a Junior Research Engineer in AI Safety at Huawei's Computing Systems Lab in Zurich.</p>
+  <p>My research asks why the safety measures of language models and AI agents fail. I build attacks that get past them, test whether the weaknesses carry over from one model to another, and look at how models represent concepts internally to find where these weaknesses come from.</p>
+</section>
+
+<h2>Publications</h2>
+<div class="item">
+  <div class="pub-title"><a href="https://arxiv.org/abs/2609.39607">Pretext: Defeating Malicious Skill Detection Frameworks for AI Agents</a></div>
+  <div class="pub-meta"><b>Tobias Kaiser</b>, Aritra Dhar</div>
+  <div class="pub-meta">AIWILD Workshop @ NeurIPS 2026 · <a href="https://arxiv.org/abs/2609.39607">arXiv</a></div>
+</div>
+
+<h2>Experience</h2>
+<div class="item">
+  <div class="item-head"><span class="item-title">Huawei, Computing Systems Lab</span><span class="date">Oct. 2026 to present</span></div>
+  <div class="sub">Junior Research Engineer, AI Safety · Zurich</div>
+</div>
+<div class="item">
+  <div class="item-head"><span class="item-title">Huawei, Computing Systems Lab</span><span class="date">Jun. 2026 to Oct. 2026</span></div>
+  <div class="sub">Research Intern, AI Safety · Zurich · Resulted in the Pretext paper</div>
+</div>
+<div class="item">
+  <div class="item-head"><span class="item-title">BASF</span><span class="date">Oct. 2025 to Jan. 2026</span></div>
+  <div class="sub">Data Science Intern, Time Series Forecasting · Ludwigshafen</div>
+</div>
+<div class="item">
+  <div class="item-head"><span class="item-title">Bechtle AG</span><span class="date">Aug. 2022 to Sep. 2022</span></div>
+  <div class="sub">Software Engineering Intern · Cologne</div>
+</div>
+
+<h2>Education</h2>
+<div class="item">
+  <div class="item-head"><span class="item-title">ETH Zurich</span><span class="date">2024 to 2027</span></div>
+  <div class="sub">MSc Computer Science, Major in Machine Intelligence, Minor in Data Management</div>
+</div>
+<div class="item">
+  <div class="item-head"><span class="item-title">University of Münster</span><span class="date">2020 to 2024</span></div>
+  <div class="sub">BSc Computer Science, Minor in Business Administration<br>Thesis: Study of Regularization Methods for Adversarial Robustness in Ensemble Models</div>
+</div>
+
+<footer>© 2026 Tobias Kaiser</footer>
+
+</main>
+</body>
+</html>
