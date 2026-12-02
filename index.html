@@ -52,6 +52,10 @@
 
   .item { margin-bottom: 20px; }
   .item-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .entry { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "t d" "s p"; column-gap: 24px; align-items: baseline; }
+  .entry .item-title { grid-area: t; } .entry .date { grid-area: d; text-align: right; }
+  .entry .sub { grid-area: s; } .entry .place { grid-area: p; text-align: right; }
+  .place { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .item-title { font-weight: 600; }
   .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
   .sub { color: var(--muted); font-size: 15px; }
@@ -64,15 +68,74 @@
   }
   footer { margin-top: 56px; color: var(--muted); font-size: 13px; }
 
+  #bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 620px; z-index: 0; pointer-events: none;
+    -webkit-mask-image: linear-gradient(#000 35%, transparent);
+    mask-image: linear-gradient(#000 35%, transparent);
+  }
+  main { position: relative; z-index: 1; }
+  body { overflow-x: hidden; }
+
   @media (max-width: 560px) {
     main { padding-top: 40px; }
     header { flex-direction: column; text-align: center; gap: 20px; }
     .links { justify-content: center; }
     .item-head { flex-direction: column; gap: 0; }
+    .entry { grid-template-columns: auto 1fr; grid-template-areas: "t t" "d p" "s s"; column-gap: 0; }
+    .entry .date, .entry .place { text-align: left; }
+    .entry .place::before { content: "\00a0·\00a0"; }
   }
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<script>
+(() => {
+  const c = document.getElementById('bg'), x = c.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const darkQ = matchMedia('(prefers-color-scheme: dark)');
+  const H = 620; let W, pts = [], seed;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
+  function build() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = document.documentElement.clientWidth;
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px';
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    seed = 7; pts = [];
+    const n = Math.round(Math.min(110, W / 12));
+    for (let g = 0; g < 2; g++) for (let i = 0; i < n; i++) {
+      const t = Math.pow(rnd(), 0.8);
+      const y0 = g ? H * 0.8 : H * 0.08, ym = H * 0.4;
+      pts.push({ bx: W * (-0.02 + 1.04 * t) + gauss() * 20,
+                 by: y0 + (ym - y0) * Math.pow(t, 1.3) + gauss() * (55 - 35 * t),
+                 g, r: 1.2 + rnd() * 1.6, p: rnd() * 6.283 });
+    }
+  }
+  function draw(time) {
+    const dark = darkQ.matches;
+    const cols = dark ? ['79,209,197', '143,168,255'] : ['31,122,114', '74,99,201'];
+    const k = dark ? 1 : 0.75, s = (time || 0) / 3500;
+    x.clearRect(0, 0, W, H);
+    const P = pts.map(p => ({ x: p.bx + Math.sin(s + p.p) * 7, y: p.by + Math.cos(s * 0.8 + p.p) * 7, g: p.g, r: p.r }));
+    x.lineWidth = 1;
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+      if (d < 75) {
+        x.strokeStyle = `rgba(${cols[P[i].g === P[j].g ? P[i].g : 0]},${(1 - d / 75) * 0.2 * k})`;
+        x.beginPath(); x.moveTo(P[i].x, P[i].y); x.lineTo(P[j].x, P[j].y); x.stroke();
+      }
+    }
+    for (const p of P) {
+      x.fillStyle = `rgba(${cols[p.g]},${0.45 * k})`;
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  build(); addEventListener('resize', () => { build(); if (reduce) draw(); });
+  if (reduce) draw(); else requestAnimationFrame(draw);
+})();
+</script>
 <main>
 
 <header>
@@ -80,7 +143,7 @@
   <div class="photo" aria-hidden="true">TK</div>
   <div>
     <h1>Tobias Kaiser</h1>
-    <p class="role">AI Safety · ETH Zurich &amp; Huawei Computing Systems Lab</p>
+    <p class="role">Representation Learning &amp; AI Safety · ETH Zurich · Huawei</p>
     <nav class="links">
       <a href="mailto:tokaiser@student.ethz.ch">Email</a>
       <a href="https://scholar.google.com/citations?user=zz2f5LUAAAAJ">Google Scholar</a>
@@ -92,7 +155,8 @@
 
 <section>
   <p>I am an MSc student in Computer Science at <a href="https://ethz.ch">ETH Zurich</a>, majoring in Machine Intelligence, and a Junior Research Engineer in AI Safety at Huawei's Computing Systems Lab in Zurich.</p>
-  <p>My research asks why the safety measures of language models and AI agents fail. I build attacks that get past them, test whether the weaknesses carry over from one model to another, and look at how models represent concepts internally to find where these weaknesses come from.</p>
+  <p>I am interested in how neural networks represent the world. Models trained on different data and even different modalities seem to converge towards similar representations, as suggested by the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a>, and approaches like <a href="https://arxiv.org/abs/2301.08243">JEPA</a> learn by predicting in representation space instead of raw input space. I want to understand what these shared representations look like and how we can use them.</p>
+  <p>In AI Safety, I look at why the safety measures of language models and AI agents fail. I build attacks that get past them, test whether the weaknesses carry over from one model to another, and use the internal representations of models to find where these weaknesses come from.</p>
 </section>
 
 <h2>Publications</h2>
@@ -103,31 +167,31 @@
 </div>
 
 <h2>Experience</h2>
-<div class="item">
-  <div class="item-head"><span class="item-title">Huawei, Computing Systems Lab</span><span class="date">Oct. 2026 to present</span></div>
-  <div class="sub">Junior Research Engineer, AI Safety · Zurich</div>
+<div class="item entry">
+  <span class="item-title">Huawei, Computing Systems Lab</span><span class="date">Oct. 2026 to present</span>
+  <span class="sub">Junior Research Engineer, AI Safety</span><span class="place">Zurich, Switzerland</span>
 </div>
-<div class="item">
-  <div class="item-head"><span class="item-title">Huawei, Computing Systems Lab</span><span class="date">Jun. 2026 to Oct. 2026</span></div>
-  <div class="sub">Research Intern, AI Safety · Zurich · Resulted in the Pretext paper</div>
+<div class="item entry">
+  <span class="item-title">Huawei, Computing Systems Lab</span><span class="date">Jun. 2026 to Oct. 2026</span>
+  <span class="sub">Research Intern, AI Safety · Resulted in the Pretext paper</span><span class="place">Zurich, Switzerland</span>
 </div>
-<div class="item">
-  <div class="item-head"><span class="item-title">BASF</span><span class="date">Oct. 2025 to Jan. 2026</span></div>
-  <div class="sub">Data Science Intern, Time Series Forecasting · Ludwigshafen</div>
+<div class="item entry">
+  <span class="item-title">BASF</span><span class="date">Oct. 2025 to Jan. 2026</span>
+  <span class="sub">Data Science Intern, Time Series Forecasting</span><span class="place">Ludwigshafen, Germany</span>
 </div>
-<div class="item">
-  <div class="item-head"><span class="item-title">Bechtle AG</span><span class="date">Aug. 2022 to Sep. 2022</span></div>
-  <div class="sub">Software Engineering Intern · Cologne</div>
+<div class="item entry">
+  <span class="item-title">Bechtle AG</span><span class="date">Aug. 2022 to Sep. 2022</span>
+  <span class="sub">Software Engineering Intern</span><span class="place">Cologne, Germany</span>
 </div>
 
 <h2>Education</h2>
-<div class="item">
-  <div class="item-head"><span class="item-title">ETH Zurich</span><span class="date">2024 to 2027</span></div>
-  <div class="sub">MSc Computer Science, Major in Machine Intelligence, Minor in Data Management</div>
+<div class="item entry">
+  <span class="item-title">ETH Zurich</span><span class="date">2024 to 2027</span>
+  <span class="sub">MSc Computer Science, Major in Machine Intelligence, Minor in Data Management</span><span class="place">Zurich, Switzerland</span>
 </div>
-<div class="item">
-  <div class="item-head"><span class="item-title">University of Münster</span><span class="date">2020 to 2024</span></div>
-  <div class="sub">BSc Computer Science, Minor in Business Administration<br>Thesis: Study of Regularization Methods for Adversarial Robustness in Ensemble Models</div>
+<div class="item entry">
+  <span class="item-title">University of Münster</span><span class="date">2020 to 2024</span>
+  <span class="sub">BSc Computer Science, Minor in Business Administration<br>Thesis: Study of Regularization Methods for Adversarial Robustness in Ensemble Models</span><span class="place">Münster, Germany</span>
 </div>
 
 <footer>© 2026 Tobias Kaiser</footer>
