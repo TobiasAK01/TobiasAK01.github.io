@@ -10,18 +10,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #ffffff; --text: #1a2230; --muted: #5b6878; --line: #e5e9ef;
-    --accent: #1f7a72; --chip: #eef4f3;
+    --bg: #f4f7f9; --text: #1a2230; --muted: #56657a; --line: #dde4ec;
+    --accent: #1f7a72; --chip: #e3eeed;
+    --glow1: rgba(79,209,197,0.20); --glow2: rgba(110,135,255,0.14); --dot: rgba(26,34,48,0.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0d1626; --text: #e6ecf3; --muted: #9aaabd; --line: #22314a;
+      --bg: #0b1422; --text: #e6ecf3; --muted: #9aaabd; --line: #22314a;
       --accent: #4fd1c5; --chip: #16263b;
+      --glow1: rgba(79,209,197,0.10); --glow2: rgba(143,168,255,0.10); --dot: rgba(255,255,255,0.035);
     }
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
+    margin: 0; min-height: 100vh; color: var(--text);
+    background:
+      radial-gradient(1100px 650px at 8% -8%, var(--glow1), transparent 65%),
+      radial-gradient(900px 700px at 100% 12%, var(--glow2), transparent 65%),
+      radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.6px) 0 0 / 22px 22px,
+      var(--bg);
     font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   main { max-width: 760px; margin: 0 auto; padding: 64px 20px 48px; }
@@ -156,7 +163,7 @@
 <section>
   <p>I am an MSc student in Computer Science at <a href="https://ethz.ch">ETH Zurich</a>, majoring in Machine Intelligence, and a Junior Research Engineer in AI Safety at Huawei's Computing Systems Lab in Zurich.</p>
   <p>I am interested in how neural networks represent the world. Models trained on different data and even different modalities seem to converge towards similar representations, as suggested by the <a href="https://arxiv.org/abs/2405.07987">Platonic Representation Hypothesis</a>, and approaches like <a href="https://arxiv.org/abs/2301.08243">JEPA</a> learn by predicting in representation space instead of raw input space. I want to understand what these shared representations look like and how we can use them.</p>
-  <p>In AI Safety, I look at why the safety measures of language models and AI agents fail. I build attacks that get past them, test whether the weaknesses carry over from one model to another, and use the internal representations of models to find where these weaknesses come from.</p>
+  <p>This connects directly to safety: if models share their representations, they may also share their weaknesses. In my AI Safety work, I build attacks that get past the safety measures of language models and AI agents, test whether a weakness found in one model carries over to others, and look inside these representations to find where the weaknesses come from.</p>
 </section>
 
 <h2>Publications</h2>
